@@ -125,10 +125,10 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# RAZORPAY_KEY_ID = 'rzp_test_27QQUV8scKebIl'
-# RAZORPAY_KEY_SECRET = '2y9ILIVkVSpOrc1y6IXXggk3'
+RAZORPAY_KEY_ID = 'rzp_test_RIy9rVBuVdvsKN'
+RAZORPAY_KEY_SECRET = '3DI25Nq98fVPcaK3XAXQ4V33'
 
-
+	
 
 
 
