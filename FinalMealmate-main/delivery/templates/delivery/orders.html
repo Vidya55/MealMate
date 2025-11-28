@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0f2f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 40px 50px;
+            width: 450px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0px 4px 18px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #28a745;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: #333;
+            margin-top: 25px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #555;
+            margin: 8px 0;
+        }
+
+        a {
+            display: block;
+            margin-top: 25px;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background: #005ec2;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="summary-card">
+        <h1>Thank you for your order, {{ username }}!</h1>
+
+        <h2>Delivery Address</h2>
+        <p>{{ customer.address }}</p>
+
+        <p>Your order will be delivered shortly.  
+        Thank you for choosing <strong>Meal Mate</strong>!</p>
+
+        {% if cart_items %}
+            <a href="{% url 'customer_menu' cart_items.0.restaurant.id username %}">
+                Back to Restaurants
+            </a>
+        {% else %}
+            <a href="/">Back to Home</a>
+        {% endif %}
+    </div>
+
+</body>
+</html>

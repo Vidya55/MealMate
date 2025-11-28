@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+        }
+
+        h3 {
+            text-align: center;
+            font-size: 26px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .table-container {
+            width: 95%;
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        thead {
+            background: #007bff;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            font-size: 16px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f2f8ff;
+        }
+
+        img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        a {
+            padding: 8px 14px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        a:hover {
+            background: #218838;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h3>Welcome {{ username }}!</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Restaurant Name</th>
+                    <th>Picture</th>
+                    <th>Cuisine</th>
+                    <th>Rating</th>
+                    <th>Operations</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for r in restaurantList %}
+                <tr>
+                    <td>{{ r.name }}</td>
+
+                    <td>
+                        <img src="{{ r.picture }}" alt="Restaurant Image">
+                    </td>
+
+                    <td>{{ r.cuisine }}</td>
+
+                    <td>{{ r.rating }}</td>
+
+                    <td>
+                        <a href="{% url 'view_menu' r.id username %}">View Menu</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</body>
+</html>
